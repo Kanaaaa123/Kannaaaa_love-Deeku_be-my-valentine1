@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For You ❤️</title>
+    <title>For My Favorite Person ❤️</title>
     <style>
-        /* This sets up the pink background and centers everything */
         body { 
             margin: 0; 
             display: flex; 
@@ -18,7 +17,6 @@
             text-align: center; 
         }
 
-        /* This creates the white card look from the video */
         .card { 
             background: white; 
             padding: 30px; 
@@ -48,9 +46,9 @@
             align-items: center; 
             gap: 15px; 
             margin-top: 20px; 
+            position: relative;
         }
 
-        /* Styling for the Yes and No buttons */
         button {
             padding: 10px 25px; 
             font-size: 1rem; 
@@ -58,7 +56,7 @@
             border: none; 
             border-radius: 50px; 
             cursor: pointer; 
-            transition: 0.2s;
+            transition: all 0.2s ease;
         }
 
         #yesBtn { 
@@ -91,21 +89,28 @@
         const question = document.getElementById('question');
         const mainGif = document.getElementById('main-gif');
 
-        let size = 16; // Initial font size for the Yes button
+        let size = 16; 
 
-        // Function for when they click "No"
         noBtn.addEventListener('click', () => {
-            // Increase font size of Yes button
+            // Make "Yes" grow
             size += 25;
             yesBtn.style.fontSize = size + "px";
             yesBtn.style.padding = (size/2) + "px " + size + "px";
             
-            // Change the text of the "No" button randomly
-            const messages = ["Are you sure?", "Really?", "Think again!", "Pwease??", "Don't do this!"];
+            // Cycle through funny "No" messages
+            const messages = ["Think again!", "Are you sure?", "Really?", "Pwease??", "Don't do this!"];
             noBtn.innerText = messages[Math.floor(Math.random() * messages.length)];
+
+            // Once Yes button is huge, make the No button start jumping away
+            if(size > 100) {
+                const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+                const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = x + 'px';
+                noBtn.style.top = y + 'px';
+            }
         });
 
-        // Function for when they click "Yes"
         yesBtn.addEventListener('click', () => {
             question.innerText = "YAY! See you on the 14th! 🥰";
             // Success GIF
